@@ -165,7 +165,7 @@ export default function AtlasConversion({ children }: { children: ReactNode }) {
                 </label>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="text-xs text-[#455148]">Full name
-                    <input required name="name" autoComplete="name" className="mt-2 w-full border border-[#c9c2b1] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[#a07837] focus:ring-1 focus:ring-[#a07837]" />
+                    <input autoFocus required name="name" autoComplete="name" className="mt-2 w-full border border-[#c9c2b1] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[#a07837] focus:ring-1 focus:ring-[#a07837]" />
                   </label>
                   <label className="text-xs text-[#455148]">Work email
                     <input required name="email" type="email" autoComplete="email" className="mt-2 w-full border border-[#c9c2b1] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[#a07837] focus:ring-1 focus:ring-[#a07837]" />
