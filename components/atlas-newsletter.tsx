@@ -1,6 +1,6 @@
 'use client'
 
-import { FormEvent } from 'react'
+import type { FormEvent } from 'react'
 import { Check, Mail, X } from 'lucide-react'
 
 type NewsletterState = 'idle' | 'loading' | 'success' | 'error'
