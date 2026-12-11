@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import PwaRegister from '@/components/pwa-register'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://atlas-sanctum-ym.vercel.app'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.atlassanctum.me'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
