@@ -56,7 +56,8 @@ const trustPrinciples = [
 
 export default function AtlasSite() {
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#f7f3ea] text-[#17382d]">
+    <a href="#main-content" className="sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-[#d8c28f] focus:px-4 focus:py-3 focus:text-[#17382d]">Skip to main content</a>
+    <main id="main-content" className="min-h-screen overflow-x-clip bg-[#f7f3ea] text-[#17382d]">
       <section className="relative isolate bg-[#17382d] text-[#f7f0df]">
         <div className="absolute inset-0 -z-20 bg-[url('/atlas-landscape.png')] bg-cover bg-center opacity-30" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102a21] via-[#17382d]/95 to-[#17382d]/70" />
