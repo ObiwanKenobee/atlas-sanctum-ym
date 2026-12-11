@@ -56,7 +56,7 @@ const trustPrinciples = [
 
 export default function AtlasSite() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f7f3ea] text-[#17382d]">
+    <main className="min-h-screen overflow-x-clip bg-[#f7f3ea] text-[#17382d]">
       <section className="relative isolate bg-[#17382d] text-[#f7f0df]">
         <div className="absolute inset-0 -z-20 bg-[url('/atlas-landscape.png')] bg-cover bg-center opacity-30" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102a21] via-[#17382d]/95 to-[#17382d]/70" />
@@ -121,9 +121,9 @@ export default function AtlasSite() {
                     </div>
                   </div>
                   <div className="mt-3 border border-[#496456] p-3">
-                    <div className="flex items-center justify-between"><p className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#d8c28f]">Decision pathway</p><span className="text-[8px] text-[#91a397]">5 stages</span></div>
+                    <div className="flex items-center justify-between"><p className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#d8c28f]">Decision pathway</p><span className="text-[8px] text-[#91a397]">6 stages</span></div>
                     <div className="mt-3 grid grid-cols-5 gap-1">
-                      {['01', '02', '03', '04', '05'].map((step, index) => <div key={step} className="text-center"><div className={'h-1.5 ' + (index < 3 ? 'bg-[#b59451]' : 'bg-[#496456]')} /><p className="mt-2 font-mono text-[7px] text-[#9caea1]">{step}</p></div>)}
+                      {['01', '02', '03', '04', '05', '06'].map((step, index) => <div key={step} className="text-center"><div className={'h-1.5 ' + (index < 3 ? 'bg-[#b59451]' : 'bg-[#496456]')} /><p className="mt-2 font-mono text-[7px] text-[#9caea1]">{step}</p></div>)}
                     </div>
                   </div>
                   <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.11em] text-[#819587]">Evidence → judgment → accountable action</p>
