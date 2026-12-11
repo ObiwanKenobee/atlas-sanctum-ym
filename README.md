@@ -232,21 +232,18 @@ The package manifest and lockfile are the source of truth for dependency install
 
 The presence of schema and application interfaces does not establish that a live institution is using Atlas or that an operational outcome has been achieved.
 
-### Current workspace and tenant status — 12 November 2026
+### Current workspace and tenant status — 11 December 2026
 
-- The connected development database is active and its live schema has been inspected. It contains the organization, membership, project, place, evidence, and decision tables described above, with RLS enabled on the relevant public tables.
-- The development database currently has no organization, project, evidence, or decision records. No institutional project owner, external partner, real field dataset, or pilot approval is confirmed.
-- Organization creation assigns the authenticated creator as owner. Project creation is restricted to organization owners/admins with a canonical workspace profile; the database creates that person's active project manager membership and audit events in the same transaction.
-- Project lists show only projects with an active persisted project membership. The project-team view can display members; owners/admins can assign existing active organization members at manager, contributor, or viewer access level. The database verifies the target member’s active organization scope and stored functional role, and records the membership change in the audit trail.
-- Project places can be registered by active project managers/contributors with an allowed place-writing functional role. Place creation is tenant-scoped, project-unique by slug, and audited; project managers can correct place metadata.
-- Project-scoped evidence intake creates an evidence identity and immutable first provenance version atomically. It requires a registered place and records evidence type, source, source reference/HTTPS URL, collection time, method, description, and limitations. Corrections are appended as new versions; previous evidence remains intact.
-- Authorized analyst, implementer, or steward members with manager/contributor access can submit a first decision proposal version when the project already has exact evidence versions. Proposals require two alternatives, exactly one recommendation, and at least one evidence citation. Approval remains a separate action bound to that exact version.
-- Evidence intake currently captures text and provenance metadata only; binary file uploads, evidence review UI, new email invitations, external-user onboarding, action assignment, and verified-outcome workflows are not yet exposed. Personal field records are not automatically converted into institutional project evidence.
-- Existing user-owned `field_records` and water-pilot records remain separate from institutional project evidence. They are not automatically reassigned or imported into an organization.
-- Do not infer a real project, partner relationship, service improvement, beneficiary result, or measured impact from synthetic SQL fixtures or demonstration content.
-- GitHub Actions run [#42](https://github.com/ObiwanKenobee/atlas-sanctum-ym/actions/runs/43249815173) on the current main commit failed in the TypeScript typecheck/unit-test job. The connected GitHub interface does not expose the job steps or log blob (404); the failing step and root cause are unknown. CI health therefore remains unverified.
+- The connected Supabase project named **Atlas Sanctum Development** currently reports `INACTIVE`. Its database cannot be introspected or used for migration execution, SQL integration tests, or advisor checks while it remains paused.
+- Earlier repository text described this database as active and its schema as inspected. Those statements are stale and must not be used as evidence of current database state.
+- The repository contains 18 checked-in Supabase migrations. The deployed migration history, schema, RLS policies, grants, functions, triggers, extensions, and advisor findings have **not** been reconciled against the inactive project during this assurance pass.
+- The workspace onboarding flow currently stores a user-selected functional-role label in `workspace_profiles.role`. Existing project-creation and member-assignment paths read that profile value when setting `project_memberships.functional_role`. This is a P0 authority-model finding: a user-selected profile value must not be treated as institutionally assigned capability.
+- A safe role-authority correction requires a versioned schema migration, API and directory changes, admin-controlled assignment, legacy-role handling, and SQL authorization tests. Do not deploy a partial UI-only change or apply a migration to an unverified database.
+- Repository SQL suites exist for tenant isolation, evidence, decisions, project membership, and project evidence intake. The standard GitHub Actions workflow currently runs Node unit tests; it does not yet provision a disposable Supabase database or execute those SQL suites.
+- The independent evidence-review workflow remains in draft pull request [#38](https://github.com/ObiwanKenobee/atlas-sanctum-ym/pull/38). Keep it separate from release-hardening changes until its CI and independent review gates pass.
+- No institutional owner, external partner approval, real field dataset, verified service outcome, or measured pilot impact is established by this repository state. Synthetic fixtures and demonstration content are not operational evidence.
 
-The institutional access model is enforced by PostgreSQL RLS and constraints, not by hiding interface controls. A successful UI query is not a substitute for database authorization tests.
+The institutional access model must be enforced by PostgreSQL RLS, constraints, and server-side authorization—not by hiding interface controls. A successful UI query is not a substitute for database authorization tests.
 
 ### Run the web application locally
 
@@ -277,23 +274,23 @@ The Supabase server client reads:
 
 Set the values for a development Supabase project in an untracked local environment file. Configure additional integration credentials only when testing the corresponding feature. Never commit secret keys, service-role credentials, production tokens, or real user data.
 
-The connected Atlas Sanctum development project is active and has been inspected. Treat it as a development environment only: review the actual migration history, policies, grants, functions, triggers, and data classification before changing any other Supabase project. Never copy production credentials or real user data into local development.
+The connected Atlas Sanctum development project currently reports `INACTIVE`. Restore it through the Supabase control plane before database inspection or testing, then reconcile its migration history, policies, grants, functions, triggers, extensions, and data classification against the checked-in migrations. Treat it as development-only. Never run migrations against production or copy production credentials or real user data into local development.
 
 ### Testing and delivery status
 
-Node unit tests cover organization/project/member input validation, workspace roles, authorization policy, request authorization, project creation, and the decision-register view model. The database suites `supabase/tests/tenant-isolation.test.sql`, `supabase/tests/evidence-registry.test.sql`, `supabase/tests/decision-register.test.sql`, `supabase/tests/project-creation-membership.test.sql`, `supabase/tests/decision-submission.test.sql`, and `supabase/tests/project-evidence-intake.test.sql` are executed against the dedicated development database using synthetic fixtures and transaction rollback.
+The package scripts define `pnpm typecheck`, `pnpm test`, and `pnpm build`. The release-hardening branch removes Next.js' `typescript.ignoreBuildErrors` bypass and adds the production build to the pull-request CI gate; the new gate must pass before this change is considered validated.
 
-These database checks are development validation, not evidence of a production deployment. GitHub Actions has repeatedly failed in its TypeScript typecheck/unit-test job, but the available GitHub job endpoint exposes neither steps nor logs. The failure cause is unknown; do not report a passing CI baseline until an actionable run completes successfully.
+The SQL suites under `supabase/tests/` are checked-in database authorization tests. They have not been run as part of this assurance pass because the connected development database reports `INACTIVE`, and the current CI workflow does not provision a disposable Supabase/PostgreSQL test environment. Do not describe these suites as currently passing until they have been executed against a known, isolated database after migration-history reconciliation.
 
-The next engineering gates are:
+The release remains **NO-GO** until:
+1. Pull-request CI passes frozen dependency installation, TypeScript typecheck, Node unit tests, and production build with TypeScript checks enforced.
+2. The development database is restored and its live schema and migration history are reconciled with all checked-in migrations.
+3. Functional-role authority is moved away from self-selected profile data and into institutionally assigned, project-scoped permissions with audit history.
+4. All six SQL suites pass against a disposable development database, with RLS, tenant isolation, membership lifecycle, evidence review, decision authorization, and append-only behavior verified.
+5. Draft pull request #38 receives a substantive independent review and passes the same CI gates.
+6. One end-to-end pilot workflow has a named institutional owner, authorized real data, and a verifiable outcome.
 
-1. Diagnose the GitHub Actions failure using accessible step logs or a reproducible local run.
-2. Add external-user invitations only after an approved invite/acceptance and identity-verification flow is designed.
-3. Add project-scoped evidence intake with source provenance, validation, and immutable revisions.
-4. Connect approved decisions to assigned actions and independently verified outcomes.
-5. Validate one complete operational workflow with a named institutional owner and authorized real-world data.
-
-No production schema migration, real partner validation, or measured pilot outcome is claimed.
+No production schema migration, live deployment, real partner validation, or measured pilot outcome is claimed by this repository change.
 
 ## Roadmap
 

@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   typecheck:
-    name: TypeScript typecheck and unit tests
+    name: TypeScript typecheck, unit tests, and production build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -41,6 +41,12 @@ jobs:
 
       - name: Unit tests
         run: pnpm test
+
+      - name: Production build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
+        run: pnpm build
 
   atlas-forge-invsqrt-build:
     name: Build and verify Atlas Forge invsqrt circuit
