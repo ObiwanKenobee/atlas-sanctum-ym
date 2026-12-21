@@ -125,7 +125,7 @@ export default async function DecisionRecordPage({
     <main className="min-h-screen bg-[#f7f3ea] text-[#17382d]">
       <header className="border-b border-[#d4cebd]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
-          <Link href={`/projects/${project.id}/decisions`} className="text-xs text-[#687168] hover:text-[#17382d]">← Decision register</Link>
+          <div className="flex items-center gap-4"><Link href={`/projects/${project.id}/constellation`} className="text-[10px] uppercase tracking-[0.12em] text-[#a07837]">Trace project</Link><Link href={`/projects/${project.id}/decisions`} className="text-xs text-[#687168] hover:text-[#17382d]">← Decision register</Link></div>
           <Link href="/workspace" className="font-serif text-lg tracking-[0.15em]">ATLAS <span className="font-sans text-[9px] tracking-[0.24em]">SANCTUM</span></Link>
         </div>
       </header>
