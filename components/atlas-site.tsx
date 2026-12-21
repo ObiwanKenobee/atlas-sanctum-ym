@@ -54,6 +54,7 @@ const partnerships = [
   { name: 'World Resources Institute', short: 'WRI', type: 'Research ecosystem target', copy: 'Climate, cities, forests, and evidence-based environmental decisions.', website: 'https://wri.org' },
   { name: 'OpenFn', short: 'OpenFn', type: 'Technical ecosystem target', copy: 'Open-source data integration and workflow automation for connected institutional systems.', website: 'https://openfn.org' },
   { name: 'KoboToolbox', short: 'KoboToolbox', type: 'Technical ecosystem target', copy: 'Field data collection for humanitarian and development work.', website: 'https://kobotoolbox.org' },
+  { name: 'Ena Coach', short: 'Ena Coach', type: 'Prospective partner', copy: 'Explore Ena Coach and potential collaboration.', website: 'https://enacoach.co.ke/#/home' },
 ]
 
 function PartnershipCarousel() {
