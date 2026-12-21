@@ -137,6 +137,7 @@ export default async function ProjectDecisionsPage({
         <h1 className="mt-5 max-w-4xl font-serif text-5xl font-light leading-[0.98] tracking-[-0.04em] sm:text-7xl">{project.name}</h1>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#687168]">{project.purpose}</p>
         <div className="mt-6 flex flex-wrap gap-3">
+          <Link href={`/projects/${project.id}/constellation`} className="inline-flex border border-[#a07837] px-4 py-3 text-[10px] uppercase tracking-[0.14em] text-[#8d682d] hover:bg-[#f4ead0]">Trace decision constellation</Link>
           <Link href={`/projects/${project.id}/team`} className="inline-flex border border-[#17382d] px-4 py-3 text-[10px] uppercase tracking-[0.14em] hover:bg-[#17382d] hover:text-[#f7f3ea]">Manage project team</Link>
           <Link href={`/projects/${project.id}/places`} className="inline-flex border border-[#17382d] px-4 py-3 text-[10px] uppercase tracking-[0.14em] hover:bg-[#17382d] hover:text-[#f7f3ea]">Project places</Link>
           <Link href={`/projects/${project.id}/evidence`} className="inline-flex border border-[#17382d] px-4 py-3 text-[10px] uppercase tracking-[0.14em] hover:bg-[#17382d] hover:text-[#f7f3ea]">Evidence registry</Link>

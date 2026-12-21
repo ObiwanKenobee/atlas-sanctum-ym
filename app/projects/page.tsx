@@ -114,6 +114,7 @@ export default async function ProjectsPage() {
                     </div>
                     <div className="mt-7 flex flex-wrap gap-3">
                       <Link href={`/projects/${project.id}/decisions`} className="inline-flex items-center bg-[#17382d] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f7f0df] hover:bg-[#285344]">Open decision register</Link>
+                      <Link href={`/projects/${project.id}/constellation`} className="inline-flex items-center border border-[#a07837] px-4 py-3 text-[10px] uppercase tracking-[0.14em] text-[#8d682d] hover:bg-[#f4ead0]">Trace project</Link>
                       <Link href={`/projects/${project.id}/team`} className="inline-flex items-center border border-[#c9c2b1] px-4 py-3 text-[10px] uppercase tracking-[0.14em] hover:border-[#a07837]">Project team</Link>
                     </div>
                   </article>
