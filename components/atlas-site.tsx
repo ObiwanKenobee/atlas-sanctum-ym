@@ -56,6 +56,7 @@ const partnerships = [
   { name: 'KoboToolbox', short: 'KoboToolbox', type: 'Technical ecosystem target', copy: 'Field data collection for humanitarian and development work.', website: 'https://kobotoolbox.org' },
   { name: 'Ena Coach', short: 'Ena Coach', type: 'Prospective partner', copy: 'Explore Ena Coach and potential collaboration.', website: 'https://enacoach.co.ke/#/home' },
   { name: 'Nakuru County Government', short: 'Nakuru County', type: 'Prospective public-sector partner', copy: 'Explore county priorities and potential collaboration.', website: 'https://nakuru.go.ke' },
+  { name: 'Rainforest Alliance', short: 'Rainforest Alliance', type: 'Prospective sustainability partner', copy: 'Explore Rainforest Alliance’s work and potential collaboration.', website: 'https://rainforest-alliance.org' },
 ]
 
 function PartnershipCarousel() {
